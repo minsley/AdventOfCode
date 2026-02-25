@@ -6,16 +6,29 @@
 #define AOC24_HOOFIT_H
 
 #include <vector>
+#include <set>
 
 namespace HoofIt {
-    struct Equation {
-        int left;
-        std::vector<int> right;
+    struct Coord {
+        int x;
+        int y;
     };
 
-    using InputSet = std::vector<Equation>;
+    bool compareCoord(const Coord &a, const Coord &b)
+    {
+        return a.x == b.x && a.y == b.y;
+    }
 
-    bool solveEq(int left, const std::vector<int> &right);
-    int solve1(const InputSet &input);
+    using CoordSet = std::set<Coord, bool(*)(const Coord&, const Coord&)>;
+
+    struct Map {
+        size_t height = 0;
+        size_t width = 0;
+        std::vector<std::vector<int>> terrain;
+    };
+
+    CoordSet searchPaths(const Map &input, const int x, const int y);
+    int solve1(const Map &input);
+    int solve2(const Map &input);
 }
 #endif //AOC24_HOOFIT_H
